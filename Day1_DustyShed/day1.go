@@ -21,7 +21,7 @@ func main() {
 		n, _ := strconv.Atoi(s)
 		top_product *= n
 	}
-	fmt.Println(top_product)
+	fmt.Println("Part1:", top_product)
 
 	bot3 := botN(counts, 3)
 	fmt.Println(bot3)
@@ -31,7 +31,7 @@ func main() {
 		n, _ := strconv.Atoi(s)
 		bot_product *= n
 	}
-	fmt.Println(bot_product)
+	fmt.Println("Part2:", bot_product)
 }
 
 

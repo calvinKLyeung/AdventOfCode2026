@@ -48,7 +48,7 @@ func main() {
 		for _, targetChr := range waypoints {
 			key := Pair{From: startChr, To: targetChr}
 			if startChr == targetChr {
-				distances[key] = 6
+				distances[key] = len(waypoints)
 			} else {
 				distances[key] = distanceRight(&waypoints, key.From, key.To)
 			}
@@ -56,7 +56,7 @@ func main() {
 	}
 	fmt.Println(distances)
 
-	// // so what is the total distance 
+	// so what is the total distance 
 	total := 0 
 	curr := 'r'
 	for _, next := range program {
@@ -64,5 +64,26 @@ func main() {
 		total += distances[key]
 		curr = next
 	}
-	fmt.Println(total)
+	fmt.Println("Part1:", total)
+
+	// optimal order 
+	optimizedOrder := "rvbgyo"
+	charFreq := make(map[rune]int)
+	for _, c := range program {
+		charFreq[c]++
+	}
+	optimalProgram := ""
+	for _, c := range optimizedOrder {
+		optimalProgram += strings.Repeat(string(c), charFreq[c])
+	}
+
+	total = 0 
+	curr = 'r'
+	for _, next := range optimalProgram {
+		key := Pair{From: curr, To: next}
+		total += distances[key]
+		curr = next
+	}
+	fmt.Println("Part2:", total)
+	
 }
